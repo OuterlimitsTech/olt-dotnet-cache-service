@@ -37,7 +37,6 @@ public static class OltMemoryCacheFusionCacheBuilderExtensions
         ArgumentNullException.ThrowIfNull(setupAction);
 
         builder.Services.TryAddSingleton<IOltMemoryCache, OltMemoryCache>();
-        builder.Services.TryAddSingleton<IOltCacheService>((sp) => sp.GetRequiredService<IOltMemoryCache>());
         builder.Services.AddMemoryCache(setupAction);
         return builder;
     }
