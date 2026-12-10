@@ -47,7 +47,7 @@ jobs:
       - name: Sonarqube Begin
         run: |
           dotnet tool restore          
-          dotnet tool run dotnet-sonarscanner begin /k:"OuterlimitsTech_olt-dotnet-cache-service" /o:"outerlimitstech" /d:sonar.token=${{ secrets.SONAR_TOKEN }} /d:sonar.host.url="https://sonarcloud.io" /d:sonar.cs.vstest.reportsPaths=**/*.trx /d:sonar.cs.opencover.reportsPaths=**/coverage.opencover.xml /d:sonar.coverage.exclusions="**Test*.cs" /d:sonar.branch.name=${{ steps.branch-name.outputs.current_branch }}
+          dotnet tool run dotnet-sonarscanner begin /k:"OuterlimitsTech_olt-dotnet-cache-service" /o:"outerlimitstech" /d:sonar.token=${{ secrets.SONAR_TOKEN }} /d:sonar.host.url="https://sonarcloud.io" /d:sonar.cs.vstest.reportsPaths=**/*.trx /d:sonar.cs.opencover.reportsPaths=**/coverage.opencover*.xml /d:sonar.coverage.exclusions="**Test*.cs" /d:sonar.branch.name=${{ steps.branch-name.outputs.current_branch }}
 
       - name: Restore dependencies
         run: dotnet restore ${{ format('{0}/{1}', env.SOURCE_DIRECTORY, env.SOLUTION_FILE) }}
@@ -56,7 +56,7 @@ jobs:
         run: dotnet build ${{ format('{0}/{1}', env.SOURCE_DIRECTORY, env.SOLUTION_FILE) }} --configuration "Release" --no-restore
 
       - name: Test
-        run: dotnet test ${{ format('{0}/{1}', env.SOURCE_DIRECTORY, env.SOLUTION_FILE) }} --no-build --verbosity normal --no-restore --configuration "Release" --collect:"XPlat Code Coverage" --logger "trx;LogFilePrefix=unittests" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
+        run: dotnet test ${{ format('{0}/{1}', env.SOURCE_DIRECTORY, env.SOLUTION_FILE) }} --no-build --configuration "Release" --results-directory ${{ github.workspace }}/TestResults -- --report-trx --report-trx-filename unittests.trx --coverlet --coverlet-output-format opencover
         env:
           ASPNETCORE_ENVIRONMENT: Test
           DOTNET_ENVIRONMENT: Test
