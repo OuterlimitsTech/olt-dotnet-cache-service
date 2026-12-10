@@ -21,9 +21,8 @@ jobs:
         uses: actions/setup-dotnet@v6
         with:
           dotnet-version: |
-            8.0.x
-            9.0.x
             10.0.x
+            11.0.x
 
       - name: Get Version
         id: get_version
@@ -40,5 +39,12 @@ jobs:
       - name: "Pack project"
         run: dotnet pack ${{ format('{0}/{1}', env.SOURCE_DIRECTORY, env.SOLUTION_FILE) }} --no-restore --no-build --configuration Release -p:PackageVersion=${{ steps.get_version.outputs.tag }} --output ${{ env.PACKAGE_OUTPUT_DIRECTORY }}
 
+      - name: NuGet Login
+        id: nuget_login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: "Push package"
-        run: dotnet nuget push ${{ env.PACKAGE_OUTPUT_DIRECTORY }}/**/*.nupkg -k ${{ secrets.NUGET_API_KEY }} -s ${{ env.NUGET_SOURCE_URL }}
+        run: dotnet nuget push "${{ env.PACKAGE_OUTPUT_DIRECTORY }}/**/*.nupkg" --api-key "${{ steps.nuget_login.outputs.NUGET_API_KEY }}" --source "${{ env.NUGET_SOURCE_URL }}"
+
