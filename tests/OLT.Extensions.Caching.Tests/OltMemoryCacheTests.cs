@@ -341,14 +341,6 @@ public class OltMemoryCacheTests
         Assert.Equal("Test", complexValue.Name);
     }
 
-//    [Fact]
-//    public void AddOltCacheMemory_ThrowsArgumentNullException_WhenServicesIsNull()
-//    {
-//#pragma warning disable CS0618
-//        Assert.Throws<ArgumentNullException>("services", 
-//            () => OltMemoryCacheServiceCollectionExtensions.AddOltCacheMemory(null!, TimeSpan.FromSeconds(15)));
-//#pragma warning restore CS0618
-//    }
 
     [Fact]
     public void AddOltHybridCache_ThrowsArgumentNullException_WhenServicesIsNull()
